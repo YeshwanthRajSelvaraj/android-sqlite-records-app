@@ -14,10 +14,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_EMAIL = "email";
     public static final String COL_ID = "_id";
     public static final String COL_NAME = "name";
-    public static final String COL_ROLL = "roll_number";
+    public static final String COL_RECORD_ID = "record_id";
     private static final String DATABASE_NAME = "student_records.db";
     private static final int DATABASE_VERSION = 1;
-    private static final String SQL_CREATE_TABLE = "CREATE TABLE students (_id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, roll_number TEXT UNIQUE NOT NULL, department TEXT NOT NULL, email TEXT NOT NULL);";
+    private static final String SQL_CREATE_TABLE = "CREATE TABLE students (_id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, record_id TEXT UNIQUE NOT NULL, department TEXT NOT NULL, email TEXT NOT NULL);";
     public static final String TABLE_STUDENTS = "students";
 
     public DatabaseHelper(Context context) {
@@ -35,14 +35,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    public boolean isRollNumberExists(String rollNumber, long excludeId) {
+    public boolean isRecordIdExists(String recordId, long excludeId) {
         Cursor cursor;
         SQLiteDatabase db = getReadableDatabase();
         boolean exists = false;
         if (excludeId >= 0) {
-            cursor = db.query(TABLE_STUDENTS, new String[]{COL_ID}, "roll_number = ? AND _id != ?", new String[]{rollNumber.trim(), String.valueOf(excludeId)}, null, null, null);
+            cursor = db.query(TABLE_STUDENTS, new String[]{COL_ID}, "record_id = ? AND _id != ?", new String[]{recordId.trim(), String.valueOf(excludeId)}, null, null, null);
         } else {
-            cursor = db.query(TABLE_STUDENTS, new String[]{COL_ID}, "roll_number = ?", new String[]{rollNumber.trim()}, null, null, null);
+            cursor = db.query(TABLE_STUDENTS, new String[]{COL_ID}, "record_id = ?", new String[]{recordId.trim()}, null, null, null);
         }
         if (cursor != null && cursor.getCount() > 0) {
             exists = true;
@@ -57,7 +57,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put(COL_NAME, student.getName().trim());
-        values.put(COL_ROLL, student.getRollNumber().trim().toUpperCase());
+        values.put(COL_RECORD_ID, student.getRecordId().trim().toUpperCase());
         values.put(COL_DEPT, student.getDepartment().trim());
         values.put(COL_EMAIL, student.getEmail().trim());
         return db.insert(TABLE_STUDENTS, null, values);
@@ -76,13 +76,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         } else {
             String wildcard = "%" + query.trim() + "%";
             String[] selectionArgs = {wildcard, wildcard};
-            cursor = db.query(TABLE_STUDENTS, null, "name LIKE ? OR roll_number LIKE ?", selectionArgs, null, null, "name ASC");
+            cursor = db.query(TABLE_STUDENTS, null, "name LIKE ? OR record_id LIKE ?", selectionArgs, null, null, "name ASC");
         }
         if (cursor != null) {
             if (cursor.moveToFirst()) {
                 int idCol = cursor.getColumnIndexOrThrow(COL_ID);
                 int nameCol = cursor.getColumnIndexOrThrow(COL_NAME);
-                int rollCol = cursor.getColumnIndexOrThrow(COL_ROLL);
+                int rollCol = cursor.getColumnIndexOrThrow(COL_RECORD_ID);
                 int deptCol = cursor.getColumnIndexOrThrow(COL_DEPT);
                 int emailCol = cursor.getColumnIndexOrThrow(COL_EMAIL);
                 do {
@@ -98,7 +98,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put(COL_NAME, student.getName().trim());
-        values.put(COL_ROLL, student.getRollNumber().trim().toUpperCase());
+        values.put(COL_RECORD_ID, student.getRecordId().trim().toUpperCase());
         values.put(COL_DEPT, student.getDepartment().trim());
         values.put(COL_EMAIL, student.getEmail().trim());
         return db.update(TABLE_STUDENTS, values, "_id = ?", new String[]{String.valueOf(student.getId())});

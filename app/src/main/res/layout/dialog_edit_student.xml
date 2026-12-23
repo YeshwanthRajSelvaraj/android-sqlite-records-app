@@ -5,7 +5,7 @@
         <com.google.android.material.textfield.TextInputEditText android:id="@+id/etEditName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Full Name" android:inputType="textPersonName" />
     </com.google.android.material.textfield.TextInputLayout>
     <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dp" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etEditRoll" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Roll Number (e.g. 21CS045)" android:inputType="textCapCharacters" />
+        <com.google.android.material.textfield.TextInputEditText android:id="@+id/etEditRoll" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Record ID (e.g. 21CS045)" android:inputType="textCapCharacters" />
     </com.google.android.material.textfield.TextInputLayout>
     <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dp" style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
         <com.google.android.material.textfield.TextInputEditText android:id="@+id/etEditDept" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Department" android:inputType="text" />

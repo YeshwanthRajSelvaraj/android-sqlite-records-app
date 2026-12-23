@@ -28,7 +28,7 @@ public class MainActivity extends AppCompatActivity {
     private TextInputEditText etDept;
     private TextInputEditText etEmail;
     private TextInputEditText etName;
-    private TextInputEditText etRoll;
+    private TextInputEditText etRecordId;
     private TextInputEditText etSearch;
     private RecyclerView rvStudents;
     private final List<Student> studentList = new ArrayList();
@@ -49,7 +49,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void initializeViews() {
         this.etName = findViewById(R.id.etName);
-        this.etRoll = findViewById(R.id.etRoll);
+        this.etRecordId = findViewById(R.id.etRecordId);
         this.etDept = findViewById(R.id.etDept);
         this.etEmail = findViewById(R.id.etEmail);
         this.btnSave = findViewById(R.id.btnSave);
@@ -89,7 +89,7 @@ public class MainActivity extends AppCompatActivity {
     
     public  void handle_setupAddStudentForm_0(View v) {
         String name = this.etName.getText() != null ? this.etName.getText().toString().trim() : "";
-        String roll = this.etRoll.getText() != null ? this.etRoll.getText().toString().trim() : "";
+        String roll = this.etRecordId.getText() != null ? this.etRecordId.getText().toString().trim() : "";
         String dept = this.etDept.getText() != null ? this.etDept.getText().toString().trim() : "";
         String email = this.etEmail.getText() != null ? this.etEmail.getText().toString().trim() : "";
         if (TextUtils.isEmpty(name)) {
@@ -98,8 +98,8 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         if (TextUtils.isEmpty(roll)) {
-            this.etRoll.setError("Roll number is required");
-            this.etRoll.requestFocus();
+            this.etRecordId.setError("Record ID is required");
+            this.etRecordId.requestFocus();
             return;
         }
         if (TextUtils.isEmpty(dept)) {
@@ -112,9 +112,9 @@ public class MainActivity extends AppCompatActivity {
             this.etEmail.requestFocus();
             return;
         }
-        if (this.databaseHelper.isRollNumberExists(roll, -1L)) {
-            this.etRoll.setError("Roll number already exists in database!");
-            Toast.makeText((Context) this, (CharSequence) "Error: Duplicate Roll Number is not permitted", 1).show();
+        if (this.databaseHelper.isRecordIdExists(roll, -1L)) {
+            this.etRecordId.setError("Record ID already exists in database!");
+            Toast.makeText((Context) this, (CharSequence) "Error: Duplicate Record ID is not permitted", 1).show();
             return;
         }
         Student newStudent = new Student(name, roll, dept, email);
@@ -130,11 +130,11 @@ public class MainActivity extends AppCompatActivity {
 
     private void clearFormFields() {
         this.etName.setText("");
-        this.etRoll.setText("");
+        this.etRecordId.setText("");
         this.etDept.setText("");
         this.etEmail.setText("");
         this.etName.clearFocus();
-        this.etRoll.clearFocus();
+        this.etRecordId.clearFocus();
         this.etDept.clearFocus();
         this.etEmail.clearFocus();
     }
@@ -182,7 +182,7 @@ public class MainActivity extends AppCompatActivity {
         final TextInputEditText etEditDept = dialogView.findViewById(R.id.etEditDept);
         final TextInputEditText etEditEmail = dialogView.findViewById(R.id.etEditEmail);
         etEditName.setText(student.getName());
-        etEditRoll.setText(student.getRollNumber());
+        etEditRoll.setText(student.getRecordId());
         etEditDept.setText(student.getDepartment());
         etEditEmail.setText(student.getEmail());
         new AlertDialog.Builder(this).setTitle("Edit Student Record").setView(dialogView).setPositiveButton("Update", new DialogInterface.OnClickListener() {
@@ -204,12 +204,12 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText((Context) this, (CharSequence) "Update cancelled: All fields are required", 0).show();
             return;
         }
-        if (this.databaseHelper.isRollNumberExists(updatedRoll, student.getId())) {
-            Toast.makeText((Context) this, (CharSequence) "Cannot update: Roll number already assigned to another student", 1).show();
+        if (this.databaseHelper.isRecordIdExists(updatedRoll, student.getId())) {
+            Toast.makeText((Context) this, (CharSequence) "Cannot update: Record ID already assigned to another student", 1).show();
             return;
         }
         student.setName(updatedName);
-        student.setRollNumber(updatedRoll);
+        student.setRecordId(updatedRoll);
         student.setDepartment(updatedDept);
         student.setEmail(updatedEmail);
         int rows = this.databaseHelper.updateStudent(student);
@@ -224,7 +224,7 @@ public class MainActivity extends AppCompatActivity {
     
     
     public void confirmDeleteStudent(final Student student) {
-        new AlertDialog.Builder(this).setTitle("Delete Student Record").setMessage("Are you sure you want to permanently delete " + student.getName() + " (" + student.getRollNumber() + ") from the database?").setPositiveButton("Delete", new DialogInterface.OnClickListener() {
+        new AlertDialog.Builder(this).setTitle("Delete Student Record").setMessage("Are you sure you want to permanently delete " + student.getName() + " (" + student.getRecordId() + ") from the database?").setPositiveButton("Delete", new DialogInterface.OnClickListener() {
             @Override
             public final void onClick(DialogInterface dialogInterface, int i) {
                 MainActivity.this.handle_confirmDeleteStudent_0(student, dialogInterface, i);

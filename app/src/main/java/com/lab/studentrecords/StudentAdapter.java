@@ -32,7 +32,7 @@ public class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.ViewHold
     public void onBindViewHolder(ViewHolder holder, int position) {
         final Student s = this.students.get(position);
         holder.tvName.setText(s.getName());
-        holder.tvRoll.setText(s.getRollNumber());
+        holder.tvRecordId.setText(s.getRecordId());
         holder.tvDept.setText("Department: " + s.getDepartment());
         holder.tvEmail.setText("Email: " + s.getEmail());
         holder.btnEdit.setOnClickListener(new View.OnClickListener() {
@@ -73,12 +73,12 @@ public class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.ViewHold
         TextView tvDept;
         TextView tvEmail;
         TextView tvName;
-        TextView tvRoll;
+        TextView tvRecordId;
 
         ViewHolder(View itemView) {
             super(itemView);
             this.tvName = (TextView) itemView.findViewById(R.id.tvStudentName);
-            this.tvRoll = (TextView) itemView.findViewById(R.id.tvStudentRoll);
+            this.tvRecordId = (TextView) itemView.findViewById(R.id.tvStudentRoll);
             this.tvDept = (TextView) itemView.findViewById(R.id.tvStudentDept);
             this.tvEmail = (TextView) itemView.findViewById(R.id.tvStudentEmail);
             this.btnEdit = itemView.findViewById(R.id.btnEdit);

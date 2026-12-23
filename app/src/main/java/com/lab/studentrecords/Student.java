@@ -6,18 +6,18 @@ public class Student {
     private String email;
     private long id;
     private String name;
-    private String rollNumber;
+    private String recordId;
 
-    public Student(long id, String name, String rollNumber, String department, String email) {
+    public Student(long id, String name, String recordId, String department, String email) {
         this.id = id;
         this.name = name;
-        this.rollNumber = rollNumber;
+        this.recordId = recordId;
         this.department = department;
         this.email = email;
     }
 
-    public Student(String name, String rollNumber, String department, String email) {
-        this(-1L, name, rollNumber, department, email);
+    public Student(String name, String recordId, String department, String email) {
+        this(-1L, name, recordId, department, email);
     }
 
     public long getId() {
@@ -36,12 +36,12 @@ public class Student {
         this.name = name;
     }
 
-    public String getRollNumber() {
-        return this.rollNumber;
+    public String getRecordId() {
+        return this.recordId;
     }
 
-    public void setRollNumber(String rollNumber) {
-        this.rollNumber = rollNumber;
+    public void setRecordId(String recordId) {
+        this.recordId = recordId;
     }
 
     public String getDepartment() {

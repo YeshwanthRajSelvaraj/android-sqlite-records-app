@@ -10,7 +10,7 @@
   <string name="app_name">Student Records</string>
   <string name="btn_save_student">Save to Database</string>
   <string name="empty_records">No student records found in SQLite.</string>
-  <string name="lab_subtitle">Lab Exp 5: SQLite Database &amp; CRUD Operations</string>
-  <string name="search_hint">Search by Name or Roll No…</string>
+  <string name="lab_subtitle">SQLite Persistence &amp; CRUD Operations</string>
+  <string name="search_hint">Search by Name or Record ID…</string>
   <string name="title_add_student">Add Student Record</string>
 </resources>
