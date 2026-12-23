@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf8'?>
+<resources>
+  <color name="background">#e0f2f1</color>
+  <color name="btn_delete">#c62828</color>
+  <color name="btn_edit">#1976d2</color>
+  <color name="primary">#00695c</color>
+  <color name="surface">#ffffff</color>
+  <color name="text_primary">#212121</color>
+  <color name="text_secondary">#757575</color>
+  <string name="app_name">Student Records</string>
+  <string name="btn_save_student">Save to Database</string>
+  <string name="empty_records">No student records found in SQLite.</string>
+  <string name="lab_subtitle">Lab Exp 5: SQLite Database &amp; CRUD Operations</string>
+  <string name="search_hint">Search by Name or Roll No…</string>
+  <string name="title_add_student">Add Student Record</string>
+</resources>
