@@ -2,7 +2,7 @@
 
 Create, search, update and delete records with unique Record IDs in local SQLite storage.
 
-[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-sqlite-record-manager/releases/tag/lab-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
+[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-sqlite-records-app/releases/tag/lab-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
 
 ## End-to-End Architecture
 
@@ -54,8 +54,8 @@ Use **JDK 21**, Android Studio, and an Android SDK with the target platform inst
 | `app` | `com.lab.studentrecords` | 24 | 36.1 | [Java](app/src/main/java) |
 
 ```sh
-git clone https://github.com/YeshwanthRajSelvaraj/android-sqlite-record-manager.git
-cd android-sqlite-record-manager
+git clone https://github.com/YeshwanthRajSelvaraj/android-sqlite-records-app.git
+cd android-sqlite-records-app
 ./gradlew assembleDebug testDebugUnitTest
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
