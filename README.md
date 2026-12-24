@@ -77,3 +77,7 @@ Save a record with Name Iris, Record ID REC-404, department Systems and iris@exa
 Reconstructed from the standalone Android APK using its bytecode and layout resources, with Gradle build files and manifests recreated cleanly.
 
 Debug builds are provided for local testing and verification.
+
+---
+
+If you find this project useful, please consider giving it a ⭐ star!
